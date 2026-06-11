@@ -126,12 +126,20 @@ header {
     color: var(--dark-navy);
 }
 
-/* --- Hero Section --- */
+/* --- Hero Section with Top-Right Cut --- */
 .hero-section {
     background-color: var(--dark-navy);
     color: var(--text-light);
-    padding: 80px 0 120px 0;
+    padding: 80px 0 140px 0; /* Increased bottom padding to accommodate the cut depth */
     position: relative;
+    
+    /* This clip-path matches the top dark section's cut:
+       It goes from top-left (0 0), to top-right (100% 0), 
+       down to bottom-right but stops slightly early to cut inward (100% calc(100% - 30px)),
+       angles down diagonally to (calc(100% - 120px) 100%), 
+       and maps flat across the bottom to the bottom-left (0 100%).
+    */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 25px), calc(100% - 140px) 100%, 0 100%);
 }
 
 .hero-grid {
@@ -190,7 +198,7 @@ header {
 
 .hero-wave {
     position: absolute;
-    bottom: 30px;
+    bottom: 45px; /* Shifted slightly up so it sits nicely inside the cut area */
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
@@ -208,11 +216,11 @@ header {
     60% { transform: translateY(-5px); }
 }
 
-/* --- About Section --- */
+/* --- About Section & Stats Background Adjustment --- */
 .about-section {
     background-color: var(--light-bg);
-    padding: 60px 0;
-    text-align: center;
+    padding: 80px 0 60px 0; /* Extra top padding to handle the overlap seamlessly */
+    margin-top: -30px; /* Pulls the section up behind the hero cut */
 }
 
 .section-header h2 {
@@ -237,10 +245,10 @@ header {
     color: #444444;
 }
 
-/* --- Stats Dashboard (From Reference flyer) --- */
+/* --- Stats Dashboard --- */
 .stats-section {
     background-color: var(--light-bg);
-    padding: 0 0 60px 0;
+    padding: 0 0 80px 0;
 }
 
 .stats-grid {
@@ -277,11 +285,26 @@ header {
     background-color: #dddddd;
 }
 
-/* --- Services Vertical (Deep Crimson Base) --- */
+/* --- Services Vertical with Bottom-Left Cut --- */
 .services-section {
     background-color: var(--primary-red);
     color: var(--text-light);
-    padding: 80px 0;
+    padding: 100px 0 80px 0; /* Increased top padding to accommodate the entry cut */
+    position: relative;
+    margin-top: -30px; /* Overlaps seamlessly with the off-white section above */
+
+    /* This clip-path creates the cut on the top-left side of the red section:
+       Starts from top-left, but skips inward diagonally (140px 0),
+       goes flat across the top edge to top-right (100% 0),
+       then drops straight down the right edge (100% 100%),
+       flat along the bottom (0 100%),
+       and travels up the left side, cutting back in at the top (0 25px).
+    */
+    clip-path: polygon(140px 0, 100% 0, 100% 100%, 0 100%, 0 25px);
+}
+
+.section-header.invert {
+    text-align: center;
 }
 
 .section-header.invert h2 {
@@ -501,8 +524,21 @@ footer {
     .hero-grid, .contact-grid {
         grid-template-columns: 1fr;
     }
+    .hero-section {
+        /* Flattens the clip path on smaller screens to avoid breaking text blocks */
+        clip-path: none;
+        padding-bottom: 80px;
+    }
+    .services-section {
+        clip-path: none;
+        padding-top: 60px;
+    }
+    .about-section {
+        margin-top: 0;
+        padding-top: 60px;
+    }
     .nav-links {
-        display: none; /* Can be enhanced to drop-down burger menu if needed */
+        display: none; 
     }
     .hero-content h1 {
         font-size: 2.2rem;
